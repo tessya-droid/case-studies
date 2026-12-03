@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Практикум: кейсы по Проектной политике · Онбординг МПП · Maytoni Group</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --v:#7C54FE;--blk:#0A0A0A;--white:#fff;
+  --grey:#787878;--brd:rgba(120,120,120,.18);
+  --vl:rgba(124,84,254,.07);--vl2:rgba(124,84,254,.13);
+  --green:#2E7D32;--greenl:#E8F5E9;
+  --amber:#E65100;--amberl:#FFF8E1;
+  --red:#B71C1C;--redl:#FFECEC;
+  --side:280px;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',Arial,sans-serif;background:var(--white);color:var(--blk);display:flex;min-height:100vh;}
+
+/* sidebar */
+.sidebar{width:var(--side);min-height:100vh;background:var(--blk);position:fixed;top:0;left:0;display:flex;flex-direction:column;z-index:100;overflow-y:auto;}
+.sidebar-logo{padding:28px 24px 20px;border-bottom:1px solid rgba(255,255,255,.08);}
+.sidebar-logo .brand{font-family:'Bebas Neue',Arial,sans-serif;font-size:20px;letter-spacing:.1em;color:var(--v);}
+.sidebar-logo .course{font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:rgba(255,255,255,.4);margin-top:4px;}
+.progress-bar{height:3px;background:rgba(255,255,255,.08);margin:16px 24px 0;border-radius:99px;}
+.progress-fill{height:100%;background:var(--v);border-radius:99px;transition:width .4s ease;width:0%;}
+.progress-label{font-size:11px;color:rgba(255,255,255,.35);padding:6px 24px 16px;letter-spacing:.05em;}
+.nav-sections{padding:8px 0 40px;}
+.nav-item{display:flex;align-items:flex-start;gap:12px;padding:10px 24px;cursor:pointer;border-left:3px solid transparent;text-decoration:none;transition:background .15s;}
+.nav-item:hover{background:rgba(255,255,255,.05);}
+.nav-item.active{background:var(--vl2);border-left-color:var(--v);}
+.nav-num{font-family:'Bebas Neue',Arial,sans-serif;font-size:16px;color:var(--v);min-width:22px;line-height:1.4;}
+.nav-title{font-size:12px;color:rgba(255,255,255,.55);line-height:1.4;padding-top:2px;}
+.nav-item.active .nav-title{color:rgba(255,255,255,.9);}
+.nav-score{margin-left:auto;font-size:11px;color:rgba(255,255,255,.35);padding-top:3px;white-space:nowrap;}
+.nav-item.done .nav-score{color:#81C784;}
+
+.topbar{position:fixed;top:0;left:var(--side);right:0;height:4px;background:rgba(0,0,0,.05);z-index:90;}
+.topbar-fill{height:100%;background:var(--v);transition:width .3s;width:0%;}
+
+.main{margin-left:var(--side);flex:1;max-width:880px;padding:60px clamp(24px,5vw,72px) 120px;}
+
+/* cover */
+.cover{padding-bottom:48px;border-bottom:1px solid var(--brd);margin-bottom:24px;}
+.eyebrow{font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--v);margin-bottom:16px;}
+.cover h1{font-family:'Bebas Neue',Arial,sans-serif;font-size:clamp(34px,5.5vw,66px);line-height:1;margin-bottom:14px;letter-spacing:.02em;}
+.cover .sub{font-size:17px;color:var(--grey);line-height:1.6;max-width:620px;margin-bottom:28px;}
+.cover-meta{display:flex;gap:28px;flex-wrap:wrap;padding:20px 24px;background:var(--vl);border-radius:4px;border:1px solid var(--brd);}
+.cover-meta .n{font-family:'Bebas Neue',Arial,sans-serif;font-size:24px;color:var(--v);line-height:1;}
+.cover-meta .l{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--grey);margin-top:3px;}
+
+p{font-size:clamp(15px,1.5vw,17px);line-height:1.7;opacity:.88;margin-bottom:14px;}
+h3{font-size:clamp(16px,1.8vw,19px);font-weight:700;margin:32px 0 10px;}
+
+.info-box{border-left:5px solid var(--v);background:var(--vl);padding:18px 22px;border-radius:0 4px 4px 0;margin:24px 0;}
+.info-box.amber{border-left-color:var(--amber);background:var(--amberl);}
+.info-box.green{border-left-color:var(--green);background:var(--greenl);}
+.box-label{font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--v);margin-bottom:8px;}
+.info-box.amber .box-label{color:var(--amber);}
+.info-box.green .box-label{color:var(--green);}
+.info-box p{font-size:15px;margin-bottom:6px;opacity:1;}
+.info-box p:last-child{margin-bottom:0;}
+ul.plain{list-style:none;padding:0;margin:12px 0;}
+ul.plain li{position:relative;padding-left:20px;font-size:15px;line-height:1.6;margin-bottom:8px;opacity:.88;}
+ul.plain li::before{content:'—';position:absolute;left:0;color:var(--v);font-weight:700;}
+
+/* case */
+.case{padding-top:72px;}
+.section-header{display:flex;align-items:baseline;gap:16px;border-left:6px solid var(--v);padding-left:20px;margin-bottom:20px;}
+.section-header .num{font-family:'Bebas Neue',Arial,sans-serif;font-size:48px;color:var(--v);line-height:1;opacity:.25;}
+.section-header h2{font-family:'Bebas Neue',Arial,sans-serif;font-size:clamp(26px,3.5vw,40px);letter-spacing:.02em;line-height:1.1;}
+.case-tags{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px;}
+.tag{font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;background:var(--vl);color:var(--v);padding:4px 10px;border-radius:99px;}
+.situation{border:1px solid var(--brd);border-radius:4px;overflow:hidden;margin:20px 0 28px;}
+.situation-head{background:var(--blk);color:#fff;padding:12px 18px;font-family:'Bebas Neue',Arial,sans-serif;font-size:18px;letter-spacing:.08em;}
+.situation-body{padding:18px 22px;background:#fff;}
+.situation-body p{font-size:15px;margin-bottom:10px;opacity:1;}
+.situation-body p:last-child{margin-bottom:0;}
+.situation-body .quote{border-left:4px solid var(--v);padding:8px 14px;background:var(--vl);font-style:italic;color:#3A2090;}
+
+/* decision steps */
+.step{border:1px solid var(--brd);border-radius:4px;margin:18px 0;overflow:hidden;display:none;}
+.step.open{display:block;animation:fade .35s ease;}
+@keyframes fade{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;}}
+.step-head{display:flex;gap:14px;align-items:center;padding:12px 18px;background:var(--vl);border-bottom:1px solid var(--brd);}
+.step-num{font-family:'Bebas Neue',Arial,sans-serif;font-size:13px;letter-spacing:.18em;color:var(--v);text-transform:uppercase;}
+.step-body{padding:18px 20px;}
+.step-context{font-size:14px;line-height:1.55;background:var(--amberl);border-left:4px solid var(--amber);padding:10px 14px;margin-bottom:14px;border-radius:0 4px 4px 0;}
+.step-q{font-size:16px;font-weight:700;line-height:1.45;margin-bottom:14px;}
+.opts{display:flex;flex-direction:column;gap:8px;}
+.opt{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--brd);border-radius:4px;padding:12px 16px;cursor:pointer;background:#fff;text-align:left;font-family:inherit;font-size:15px;line-height:1.45;color:var(--blk);transition:border-color .15s,background .15s;}
+.opt:hover:not([disabled]){border-color:var(--v);background:var(--vl);}
+.opt[disabled]{cursor:default;}
+.opt .letter{font-family:'Bebas Neue',Arial,sans-serif;font-size:18px;color:var(--v);min-width:20px;line-height:1.25;}
+.opt.good{border-color:var(--green);background:var(--greenl);}
+.opt.good .letter{color:var(--green);}
+.opt.part{border-color:var(--amber);background:var(--amberl);}
+.opt.part .letter{color:var(--amber);}
+.opt.bad{border-color:#EF5350;background:var(--redl);}
+.opt.bad .letter{color:#EF5350;}
+.opt.dim{opacity:.55;}
+.fb{display:none;margin-top:12px;padding:12px 16px;border-radius:4px;font-size:14px;line-height:1.55;}
+.fb.show{display:block;}
+.fb.good{background:var(--greenl);border-left:4px solid var(--green);}
+.fb.part{background:var(--amberl);border-left:4px solid var(--amber);}
+.fb.bad{background:var(--redl);border-left:4px solid #EF5350;}
+.fb .verdict{font-weight:700;margin-bottom:4px;}
+.fb.good .verdict{color:var(--green);}
+.fb.part .verdict{color:var(--amber);}
+.fb.bad .verdict{color:var(--red);}
+.fb .best{margin-top:8px;padding-top:8px;border-top:1px solid rgba(0,0,0,.08);}
+.pending{display:inline-block;margin-top:8px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--amber);border:1px solid var(--amber);padding:2px 8px;border-radius:99px;}
+
+/* reflection */
+.reflect{display:none;border:1px solid var(--v);border-radius:4px;overflow:hidden;margin:28px 0 18px;}
+.reflect.open{display:block;animation:fade .35s ease;}
+.reflect-head{background:var(--v);color:#fff;padding:12px 18px;font-family:'Bebas Neue',Arial,sans-serif;font-size:18px;letter-spacing:.08em;}
+.reflect-body{padding:18px 20px;background:rgba(124,84,254,.03);}
+.reflect-body label{display:block;font-size:15px;font-weight:700;margin:14px 0 6px;line-height:1.4;}
+.reflect-body label:first-child{margin-top:0;}
+textarea{width:100%;min-height:76px;border:1px solid var(--brd);border-radius:4px;padding:10px 14px;font-family:inherit;font-size:14px;resize:vertical;background:#fff;color:var(--blk);}
+textarea:focus{outline:none;border-color:var(--v);}
+.btn{display:inline-block;margin-top:14px;padding:10px 22px;background:var(--v);color:#fff;border:none;border-radius:4px;font-family:inherit;font-size:14px;font-weight:700;cursor:pointer;transition:opacity .2s;}
+.btn:hover{opacity:.88;}
+.btn.ghost{background:#fff;color:var(--v);border:1px solid var(--v);}
+.saved{display:none;margin-left:12px;font-size:12px;color:var(--green);font-weight:700;letter-spacing:.08em;}
+
+/* reveal */
+.reveal{display:none;margin-top:18px;}
+.reveal.open{display:block;animation:fade .35s ease;}
+.reveal-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+@media(max-width:700px){.reveal-grid{grid-template-columns:1fr;}}
+.card{border:1px solid var(--brd);border-radius:4px;overflow:hidden;}
+.card-head{padding:10px 16px;font-family:'Bebas Neue',Arial,sans-serif;font-size:17px;letter-spacing:.06em;color:#fff;}
+.card.etalon .card-head{background:var(--green);}
+.card.errors .card-head{background:var(--blk);}
+.card-body{padding:12px 16px;}
+.card-body ol,.card-body ul{padding-left:18px;}
+.card-body li{font-size:14px;line-height:1.55;margin-bottom:7px;}
+.case-score{display:none;margin-top:18px;padding:14px 18px;border:1px solid var(--brd);border-radius:4px;background:var(--vl);font-size:15px;}
+.case-score.show{display:block;}
+.case-score b{font-family:'Bebas Neue',Arial,sans-serif;font-size:26px;color:var(--v);font-weight:400;margin-right:8px;}
+
+/* summary */
+.summary{margin-top:72px;background:var(--vl);border:1px solid var(--brd);border-radius:4px;padding:32px;}
+.summary h2{font-family:'Bebas Neue',Arial,sans-serif;font-size:32px;color:var(--v);letter-spacing:.04em;margin-bottom:8px;}
+.score-row{display:grid;grid-template-columns:1fr auto;gap:12px;padding:12px 0;border-bottom:1px solid var(--brd);font-size:15px;}
+.score-row:last-of-type{border-bottom:none;}
+.score-total{font-family:'Bebas Neue',Arial,sans-serif;font-size:48px;color:var(--v);line-height:1;margin:18px 0 6px;}
+.score-note{font-size:14px;color:var(--grey);line-height:1.5;}
+
+.learner{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:24px 0 8px;padding:18px 20px;border:1px solid var(--v);border-radius:4px;}
+@media(max-width:640px){.learner{grid-template-columns:1fr;}}
+.learner-field label{display:block;font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--v);margin-bottom:6px;}
+.learner-field input{width:100%;border:1px solid var(--brd);border-radius:4px;padding:10px 12px;font-family:inherit;font-size:15px;}
+.learner-field input:focus{outline:none;border-color:var(--v);}
+.learner-field input.need{border-color:#EF5350;background:var(--redl);}
+.send-box{margin:24px 0 18px;padding:18px 22px;background:#fff;border:1px solid var(--v);border-radius:4px;}
+.send-box p{font-size:14px;margin-bottom:0;}
+.btn[disabled]{opacity:.4;cursor:default;}
+.send-status{margin-top:10px;font-size:14px;font-weight:700;}
+.send-status.ok{color:var(--green);}
+.send-status.err{color:var(--red);}
+.footer{margin-top:64px;padding-top:24px;border-top:1px solid var(--brd);font-size:12px;color:var(--grey);letter-spacing:.08em;text-transform:uppercase;line-height:1.7;}
+
+@media(max-width:768px){
+  :root{--side:0px;}
+  .sidebar{display:none;}
+  .main{margin-left:0;padding:24px 18px 80px;}
+  .topbar{left:0;}
+}
+</style>
+</head>
+<body>
+
+<aside class="sidebar">
+  <div class="sidebar-logo">
+    <div class="brand">Maytoni Group</div>
+    <div class="course">Онбординг МПП · Практикум</div>
+  </div>
+  <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+  <div class="progress-label" id="progressLabel">0 из 12 решений</div>
+  <nav class="nav-sections">
+    <a class="nav-item" href="#intro" data-sec="intro"><span class="nav-num">00</span><span class="nav-title">Как проходить практикум</span></a>
+    <a class="nav-item" href="#case1" data-sec="case1"><span class="nav-num">01</span><span class="nav-title">Два партнёра, один объект</span><span class="nav-score" id="nav1"></span></a>
+    <a class="nav-item" href="#case2" data-sec="case2"><span class="nav-num">02</span><span class="nav-title">Заказчик хочет заменить бренд</span><span class="nav-score" id="nav2"></span></a>
+    <a class="nav-item" href="#case3" data-sec="case3"><span class="nav-num">03</span><span class="nav-title">Один дом, два адреса</span><span class="nav-score" id="nav3"></span></a>
+    <a class="nav-item" href="#summary" data-sec="summary"><span class="nav-num">★</span><span class="nav-title">Итоги</span></a>
+  </nav>
+</aside>
+
+<div class="topbar"><div class="topbar-fill" id="topbarFill"></div></div>
+
+<main class="main">
+
+  <div class="cover" id="intro">
+    <div class="eyebrow">Maytoni Group · Онбординг МПП · Практикум</div>
+    <h1>Кейсы по Проектной<br>политике</h1>
+    <p class="sub">Три ситуации из практики менеджеров проектных продаж: спор двух партнёров за объект, замена бренда на реализации и дубль, который не видит система. В каждом кейсе вы принимаете решения шаг за шагом и сразу видите, к чему они ведут.</p>
+    <div class="cover-meta">
+      <div><div class="n">3</div><div class="l">кейса</div></div>
+      <div><div class="n">12</div><div class="l">решений</div></div>
+      <div><div class="n">25–35</div><div class="l">минут</div></div>
+      <div><div class="n">24</div><div class="l">балла максимум</div></div>
+    </div>
+
+    <h3>Как проходить</h3>
+    <ul class="plain">
+      <li>Прочитайте ситуацию и выберите решение. Следующий шаг откроется после ответа.</li>
+      <li>Лучшее решение — 2 балла, допустимое, но неполное — 1, ошибочное — 0. Выбор нельзя изменить: как и в работе, решение уже принято.</li>
+      <li>После решений ответьте своими словами на вопросы для разбора, затем откройте эталон и сравните.</li>
+      <li>В конце нажмите «Отправить результаты»: ваши решения, баллы и письменные ответы вместе с ФИО попадут к команде курса для разбора.</li>
+      <li>Свои ответы обсудите с руководителем или куратором. Кейс 1 дополнительно отрабатывается в ролевой игре на очной встрече.</li>
+    </ul>
+
+    <div class="learner">
+      <div class="learner-field">
+        <label for="lName">ФИО</label>
+        <input type="text" id="lName" placeholder="Иванова Анна Сергеевна" oninput="saveLearner()">
+      </div>
+      <div class="learner-field">
+        <label for="lUnit">Подразделение / регион</label>
+        <input type="text" id="lUnit" placeholder="ДПП, СФО" oninput="saveLearner()">
+      </div>
+    </div>
+
+    <div class="info-box amber">
+      <div class="box-label">Версия для пилота</div>
+      <p>Кейсы основаны на реальных случаях менеджеров. Названия, адреса и суммы условные. Решения с пометкой «ждёт подтверждения» взяты из практики и ещё согласуются с владельцем Проектной политики.</p>
+    </div>
+  </div>
+
+  <section class="case" id="case1"></section>
+  <section class="case" id="case2"></section>
+  <section class="case" id="case3"></section>
+
+  <section class="summary" id="summary">
+    <h2>Итоги практикума</h2>
+    <p style="font-size:14px;color:var(--grey);">Баллы обновляются по мере прохождения кейсов.</p>
+    <div id="summaryRows"></div>
+    <div class="score-total" id="scoreTotal">0 / 24</div>
+    <div class="score-note" id="scoreNote">Пройдите все три кейса, чтобы увидеть результат.</div>
+    <div class="info-box green" style="margin-top:24px;">
+      <div class="box-label">Что важно запомнить</div>
+      <ul class="plain" style="margin:0;">
+        <li>Защита проекта — это не удержание заказчика. Заказчик выбирает партнёра сам, защита определяет, кто получает проектные условия.</li>
+        <li>Начали работать с объектом — сразу заводите карточку. Переписка с дизайнером защиты не даёт.</li>
+        <li>Перед регистрацией ищите дубли вручную: варианты адреса, карта, сравнение КП.</li>
+        <li>Прежде чем говорить о скидке, выясните причину замены и того, кто решает.</li>
+        <li>При разном классе товара скидка не помогает. Удерживайте то, где бренд виден, и не демпингуйте.</li>
+      </ul>
+    </div>
+    <div class="send-box">
+      <div class="box-label">Отправка результатов</div>
+      <p id="sendHint">Пройдите все три кейса и укажите ФИО в начале страницы, чтобы отправить результаты.</p>
+      <button class="btn" id="sendBtn" onclick="sendResults()" disabled>Отправить результаты</button>
+      <div class="send-status" id="sendStatus"></div>
+    </div>
+    <button class="btn ghost" onclick="resetAll()">Пройти заново</button>
+  </section>
+
+  <div class="footer">Maytoni Group · Онбординг МПП · Практикум по Проектной политике · Черновик для пилота · Ноябрь 2026<br>Источники: интервью с менеджерами проектных продаж (обезличены), стратегия ДПП 2027 (алгоритм 5.3)</div>
+
+</main>
+
+<script>
+/* Адрес веб-приложения Google Apps Script, которое записывает ответы в таблицу.
+   Вставьте сюда ссылку вида https://script.google.com/macros/s/.../exec */
+const SHEET_URL = 'https://script.google.com/macros/s/AKfycbydroICih9_RmK7M2NC8CeHa1XhoK0Rfz74L1ENpw5cZEdzuo7hFyjyVuN3Yg4kIP4y7Q/exec';
+
+const PENDING = 'ждёт подтверждения владельца политики';
+
+const CASES = [
+{
+  id:1,
+  title:'Два партнёра,<br>один объект',
+  tags:['Регистрация и защита','Спор партнёров','Алгоритм 5.3'],
+  lead:'Проект защищается за партнёром, который первым зарегистрировал его в базе, даже если другой начал работать раньше. Задача — применить правило и сообщить отказ так, чтобы не потерять партнёра.',
+  situation:[
+    'Гостиничный комплекс на 120 номеров на побережье, стадия рабочей документации. Освещение по РРЦ — около 6 млн руб.',
+    'Дистрибьютор «Альфа» с середины сентября ведёт объект: дважды встречался с дизайнером интерьеров и подобрал светильники Maytoni для лобби и номеров. Карточку на регистрацию не отправлял: ждали, пока дизайнер утвердит подбор.',
+    '7 октября проектный партнёр «Бета» регистрирует тот же объект: тот же адрес, тот же заказчик. Дублей в базе нет, проект защищён за «Бетой».',
+    '21 октября «Альфа» присылает карточку на этот объект, а её руководитель звонит вам:',
+    {quote:'«Мы месяц работаем с дизайнером, у нас вся переписка. „Бета“ просто увидела объект и успела заявить. Снимите с них защиту».'}
+  ],
+  steps:[
+    {
+      q:'Ваш первый шаг после звонка?',
+      opts:[
+        {t:'Пообещать разобраться и перезвонить, когда будет время.',s:0,f:'Партнёр услышит в этом шанс отобрать защиту, а ожидание только усилит конфликт.'},
+        {t:'Проверить объект в базе: адрес, заказчик, дата регистрации.',s:2,f:'Сначала факты из базы, потом разговор. Именно база определяет, за кем защита.'},
+        {t:'Сразу ответить: «Проект не ваш, вопрос закрыт».',s:1,f:'По сути верно, но без проверки и без объяснения основания. Партнёр воспримет это как произвол.'},
+        {t:'Попросить «Бету» уступить объект, раз «Альфа» начала раньше.',s:0,f:'Начало работы не даёт защиты. Такой шаг ломает правило для всех партнёров.'}
+      ]
+    },
+    {
+      ctx:'В базе: объект защищён за «Бетой» с 7 октября.',
+      q:'Что вы говорите руководителю «Альфы»?',
+      opts:[
+        {t:'«Проект защищён за другим партнёром с 7 октября. Защиту даёт дата регистрации в базе, переписка с дизайнером её не заменяет».',s:2,f:'Вы назвали факт и основание и не оставили ложных ожиданий.'},
+        {t:'«Дадим вам проектную скидку тоже, чтобы было честно».',s:0,f:'Проектная скидка на объект одна — у защищённого партнёра. Две скидки превращают защиту в формальность и запускают ценовую войну.'},
+        {t:'«Пришлите переписку, посмотрим, может, переиграем».',s:0,f:'Это обещание пересмотра. Если партнёр хочет оспорить защиту, спор передаётся на разбор, но МПП не обещает результат.'}
+      ]
+    },
+    {
+      q:'Как сохранить отношения с «Альфой»?',
+      opts:[
+        {t:'Предложить правило на будущее: начали работать с объектом — сразу присылайте карточку, подбор можно дополнить позже. И предложить другие объекты.',s:2,f:'Партнёр уходит с понятным правилом и следующим шагом, а не с обидой.'},
+        {t:'Пообещать приоритет на следующем объекте в регионе.',s:0,f:'Такого механизма в Проектной политике нет. Обещание, которое нельзя выполнить, испортит отношения сильнее отказа.'},
+        {t:'Ничего: это проблема партнёра, он сам опоздал.',s:1,f:'Формально так, но вы теряете шанс, что в следующий раз «Альфа» зарегистрирует объект вовремя.'}
+      ]
+    },
+    {
+      ctx:'Через неделю заказчик говорит, что работает только с «Альфой», и просит передать проект ей. Защита по-прежнему у «Беты».',
+      q:'Как поступить?',
+      opts:[
+        {t:'Снять защиту с «Беты» и передать проект «Альфе» с проектной скидкой.',s:0,f:'Защиту не снимают по просьбе заказчика. Иначе регистрация теряет смысл для всех партнёров.'},
+        {t:'Отказать заказчику: проект защищён за «Бетой», работать можно только с ней.',s:0,f:'Защита не удерживает заказчика. Он всё равно купит у того, кого выбрал, — возможно, уже не Maytoni.'},
+        {t:'«Альфа» может поставить на объект, но получает товар на стандартных условиях, без проектной скидки: она остаётся за «Бетой».',s:2,f:'Решает выбор заказчика, а защита определяет условия. Так закончился реальный случай из практики: заказчик ушёл от защищённого партнёра, а другой партнёр отгрузился на стандартных условиях.',p:true}
+      ]
+    }
+  ],
+  reflect:[
+    'Сформулируйте первые две фразы разговора с руководителем «Альфы».',
+    'Что «Альфа» могла сделать иначе, чтобы этого не случилось? Как вы донесёте это до своих партнёров заранее?'
+  ],
+  etalon:[
+    'Проверить проект в базе: адрес, заказчик, дата регистрации.',
+    'Дать «Альфе» обратную связь: проект защищён за другим партнёром, основание — дата регистрации, а не начало работы.',
+    'Не обещать пересмотра и не давать «Альфе» проектную скидку на этот объект. Если партнёр оспаривает защиту — передать спор на разбор.',
+    'Предложить правило на будущее и другие объекты.',
+    'Если заказчик выбирает «Альфу» — она поставляет на стандартных условиях, без проектной скидки.'
+  ],
+  errors:[
+    'Пообещать «разобраться» и тянуть время.',
+    'Решить спор в пользу того, с кем лучше отношения или кто больше продаёт.',
+    'Считать переписку с дизайнером доказательством права на защиту.',
+    'Не объяснить партнёрам правило заранее: многие узнают о нём, только потеряв объект.'
+  ]
+},
+{
+  id:2,
+  title:'Заказчик хочет заменить<br>Maytoni на бренд дешевле',
+  tags:['Изменение спецификации','Защита спецификации','Скидки'],
+  lead:'Регистрация не гарантирует поставку: на реализации заказчик режет бюджет и меняет позиции. Задача — сначала выяснить причину замены, а потом выбрать между удержанием, альтернативой и отказом от позиции, не уходя в демпинг.',
+  situation:[
+    'Курортный отель 5* на первой береговой линии: несколько корпусов и общественные пространства. На стадии проектирования Maytoni заложен в проект: неон для архитектурной подсветки фасадов, светодиодные даунлайты и декоративные светильники в интерьерах. Проект зарегистрирован за проектным партнёром.',
+    'Первый корпус выходит на реализацию. Технический заказчик объявляет «оптимизацию бюджета»: светодиодные даунлайты заменить на светильники со сменной лампой, часть декоративных позиций убрать. Экономия на этих позициях — в 2–3 раза. Неон пока остаётся.',
+    'Партнёр звонит вам:',
+    {quote:'«Нас выкидывают. Дайте максимальную скидку, иначе всё уйдёт другому бренду».'}
+  ],
+  steps:[
+    {
+      q:'Ваше первое действие?',
+      opts:[
+        {t:'Сразу запросить максимальную скидку, пока заказчик не ушёл.',s:0,f:'Вы ещё не знаете причину замены. Если позиция не подходит по дизайну или цена недостижима, скидка ничего не решит, а маржа будет потеряна.'},
+        {t:'Выяснить причину и масштаб: какие позиции меняют, почему, какой целевой бюджет и кто принимает решение.',s:2,f:'Причина определяет ответ. Позиция не подходит — отпускаем её. Заказчик экономит — ищем альтернативу и смотрим на скидку.'},
+        {t:'Отправить заказчику презентацию о преимуществах светодиодных светильников.',s:1,f:'Аргументы о качестве могут сработать, но пока неясно, кто решает. Если решение за закупщиком с жёстким бюджетом, характеристики он сравнивать не будет.'}
+      ]
+    },
+    {
+      q:'Кого вы подключаете в первую очередь?',
+      opts:[
+        {t:'Дизайнера, который закладывал Maytoni в проект.',s:2,f:'Дизайнер — союзник: бренд заложен по его решению, и замена заложенного бренда требует обоснования.'},
+        {t:'Только партнёра: он ближе к заказчику и сам разберётся.',s:1,f:'Партнёр нужен, но у него своя цель — сохранить сделку любой ценой. Без дизайнера вы теряете главный аргумент.'},
+        {t:'Закупщика заказчика: предложим ему лично лучшие условия.',s:0,f:'Условия согласуются только в рамках Проектной политики и через партнёра. Личные договорённости с закупщиком недопустимы.'}
+      ]
+    },
+    {
+      ctx:'Выяснилось: дизайнер против замены, но финансирование проекта сократили, и инвестор утвердил новый бюджет освещения. Целевая цена даунлайтов ниже, чем у самых доступных аналогов Maytoni с проектной скидкой. Бюджет на неон и фасад не меняется.',
+      q:'Ваше решение?',
+      opts:[
+        {t:'Удержать неон и фасад, по даунлайтам предложить самые доступные модели Maytoni. Если целевую цену не закрыть в рамках политики — честно отказаться от этой позиции.',s:2,f:'Вы удерживаете то, где бренд виден и бюджет сохранён, и не демпингуете там, где проигрываете по цене.'},
+        {t:'Бороться за всю спецификацию и пообещать скидку сверх Проектной политики.',s:0,f:'Обещание вне политики без согласования нельзя выполнить. А борьба за всё сразу часто заканчивается потерей всего.'},
+        {t:'Дать минус 70% на даунлайты, лишь бы удержать позицию.',s:0,f:'Если товар другого класса, даже такая скидка не сделает нас дешевле. По словам менеджеров, давать её бессмысленно.'},
+        {t:'Отказаться от всего объекта: заказчик всё равно уйдёт в дешёвое.',s:0,f:'Неон и фасад остаются в бюджете — это ваша выручка. Отказ от всего объекта — потеря без причины.'}
+      ]
+    },
+    {
+      q:'Что вы фиксируете в карточке проекта?',
+      opts:[
+        {t:'Какие позиции ушли и почему, какие удержаны и на каких условиях.',s:2,f:'Это нужно для прогноза и для анализа: почему мы проигрываем и какой ассортимент нужен рынку.'},
+        {t:'Только статус «Частично потерян».',s:0,f:'Статус без причины ничего не говорит ни вам через полгода, ни продукту, ни руководителю.'},
+        {t:'Ничего: проект ещё в работе.',s:0,f:'Изменение спецификации — значимое событие. Его фиксируют сразу, а не по итогам.'}
+      ]
+    }
+  ],
+  reflect:[
+    'Какие три вопроса вы зададите партнёру и заказчику, прежде чем говорить о скидке?',
+    'Как вы скажете заказчику, что отказываетесь от позиции по даунлайтам, чтобы сохранить отношения и остальную спецификацию?'
+  ],
+  etalon:[
+    'Выяснить причину до разговора о скидке. Позиция не подходит — отпустить её. Заказчик экономит — предложить доступные модели и проектную скидку, при необходимости — индивидуальное согласование.',
+    'Найти, кто решает: дизайнер, технический заказчик или инвестор. Подключить дизайнера, который закладывал бренд.',
+    'Разделить спецификацию: удержать то, где бренд виден и бюджет сохранён.',
+    'Честно отказаться от позиции, если цену не закрыть в рамках Проектной политики. Не демпинговать.',
+    'Зафиксировать в карточке, что ушло и почему.'
+  ],
+  errors:[
+    'Сразу просить максимальную скидку, не выяснив причину.',
+    'Бороться за всю спецификацию и потерять даже то, что можно было удержать.',
+    'Обещать скидку сверх Проектной политики без согласования.',
+    'Не подключить дизайнера, который закладывал бренд.',
+    'Доказывать преимущества характеристик тому, кто решает только ценой.'
+  ]
+},
+{
+  id:3,
+  title:'Один дом,<br>два адреса',
+  tags:['Регистрация','Поиск дублей','Спор МПП'],
+  lead:'Пока в системе нет поиска пересечений, дубль объекта можно найти только вручную. Задача — проверить объект до регистрации и решить спор до того, как партнёры начнут снижать цену друг против друга.',
+  situation:[
+    'Жилой дом комфорт-класса стоит на углу двух улиц. У него два адреса: ул. Садовая, 12 и ул. Лесная, 5.',
+    'МПП Анна регистрирует объект от партнёра «Гамма» по адресу Садовая, 12. «Гамма» сама считала КП с нуля. Через месяц МПП Борис регистрирует объект от партнёра «Дельта» по адресу Лесная, 5. Расчёт «Дельте» переслали уже готовым. Система совпадений не показывает: адреса разные.',
+    'КП у партнёров почти одинаковые. Заказчик получает оба и сравнивает цены. «Гамма» звонит Анне:',
+    {quote:'«Кто-то из ваших дал наш объект другому партнёру. Они сбивают нам цену».'}
+  ],
+  steps:[
+    {
+      q:'Почему система не нашла дубль?',
+      opts:[
+        {t:'Адреса записаны по-разному, а система ищет только точное совпадение текста.',s:2,f:'Даже лишняя запятая в адресе скрывает совпадение. Дом на углу двух улиц выглядит как два разных объекта.'},
+        {t:'Один из МПП нарушил правила регистрации.',s:0,f:'Оба МПП действовали по правилам. Проблема в том, как система сравнивает адреса.'},
+        {t:'Партнёр «Дельта» скрыл, что объект уже в работе.',s:0,f:'Возможно, «Дельта» и не знала о «Гамме». Искать виноватого — не первый шаг.'}
+      ]
+    },
+    {
+      q:'Как можно было заметить дубль до регистрации?',
+      opts:[
+        {t:'Проверить точный адрес в базе — этого достаточно.',s:0,f:'Именно так дубль и пропустили. Точный поиск не находит объекты, записанные иначе.'},
+        {t:'Искать по вариантам написания адреса, названию ЖК и застройщику, открыть объект на карте и сравнить КП с уже заведёнными по соседним адресам.',s:2,f:'Ручная проверка по нескольким признакам — единственная защита от дублей, пока в системе нет автоматического поиска.'},
+        {t:'Дождаться, пока система сама подсветит совпадение.',s:0,f:'Инструмента поиска пересечений пока нет. Подсветки не будет.'}
+      ]
+    },
+    {
+      ctx:'Анна и Борис выясняют, что это один и тот же дом. Партнёры уже начали снижать цену друг против друга.',
+      q:'Что делаете?',
+      opts:[
+        {t:'Сразу договориться между МПП, решить спор по одному правилу и записать основание решения в карточке.',s:2,f:'Чем раньше решён спор, тем меньше потерь. Основание в карточке нужно, чтобы решение было понятно партнёрам и руководителю.'},
+        {t:'Дать проектную скидку обоим партнёрам, чтобы никого не обидеть.',s:0,f:'Две скидки на один объект — прямой путь к ценовой войне. Выиграет тот, кто сильнее демпингует, а потеряет компания.'},
+        {t:'Не вмешиваться: пусть заказчик выберет по цене.',s:0,f:'При одинаковых КП заказчик выберет того, кто сильнее снизит цену. Это потеря маржи для всех.'}
+      ]
+    },
+    {
+      q:'За кем оставить защиту?',
+      opts:[
+        {t:'За «Гаммой»: она раньше зарегистрировала объект и сама считала КП с самого начала.',s:2,f:'В реальном случае спор решили по глубине проработки: защиту оставили за партнёром, который сам считал КП. По алгоритму 5.3 основание — дата регистрации. Здесь оба критерия указывают на «Гамму», но так бывает не всегда.',p:true},
+        {t:'За тем, кто предложит заказчику лучшую цену.',s:0,f:'Это поощряет демпинг и делает регистрацию бессмысленной.'},
+        {t:'За «Дельтой»: её КП дешевле, у неё больше шансов выиграть.',s:0,f:'Шансы выиграть — не основание для защиты. К тому же расчёт «Дельта» получила готовым.'}
+      ]
+    }
+  ],
+  reflect:[
+    'Опишите свой порядок проверки объекта на дубли перед регистрацией: что и где вы проверяете.',
+    'Как бы вы объяснили «Дельте», почему защита осталась за «Гаммой»?'
+  ],
+  etalon:[
+    'До регистрации проверить объект на дубли вручную: варианты адреса, название ЖК и застройщика, карта, сравнение КП с заведёнными по соседним адресам.',
+    'Обнаружив дубль, сразу договориться между МПП, не дожидаясь ценовой войны.',
+    'Решить спор по одному правилу и записать основание в карточке.',
+    'Не давать проектную скидку обоим партнёрам.'
+  ],
+  errors:[
+    'Искать дубль только по точному адресу.',
+    'Узнать о дубле от партнёра, когда ценовая война уже идёт.',
+    'Решить спор «по дружбе», не записав основание.',
+    'Предложить проектную скидку обоим партнёрам.'
+  ]
+}
+];
+
+const TOTAL_STEPS = CASES.reduce((a,c)=>a+c.steps.length,0);
+const MAX = TOTAL_STEPS*2;
+const state = {answers:{}, reflect:{}, revealed:{}, learner:{name:'',unit:''}, sentAt:''};
+const KEY = 'mg_mpp_practicum_v1';
+
+function load(){
+  try{const s=JSON.parse(localStorage.getItem(KEY)||'null'); if(s){Object.assign(state,s);} }catch(e){}
+}
+function save(){
+  try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}
+}
+function order(n,seed){const a=[...Array(n).keys()];const r=seed%n;return a.slice(r).concat(a.slice(0,r));}
+const LABEL={2:['good','Лучшее решение'],1:['part','Допустимо, но неполно'],0:['bad','Ошибочное решение']};
+
+function renderCase(c){
+  const el=document.getElementById('case'+c.id);
+  const sit=c.situation.map(x=>typeof x==='string'?`<p>${x}</p>`:`<p class="quote">${x.quote}</p>`).join('');
+  const steps=c.steps.map((s,si)=>`
+    <div class="step" id="c${c.id}s${si}">
+      <div class="step-head"><span class="step-num">Решение ${si+1} из ${c.steps.length}</span></div>
+      <div class="step-body">
+        ${s.ctx?`<div class="step-context">${s.ctx}</div>`:''}
+        <div class="step-q">${s.q}</div>
+        <div class="opts">${order(s.opts.length,c.id*3+si*2).map((oi,pos)=>`
+          <button class="opt" id="c${c.id}s${si}o${oi}" onclick="choose(${c.id},${si},${oi})"><span class="letter">${'АБВГ'[pos]}</span><span>${s.opts[oi].t}</span></button>`).join('')}
+        </div>
+        <div class="fb" id="c${c.id}s${si}fb"></div>
+      </div>
+    </div>`).join('');
+  const refl=c.reflect.map((r,ri)=>`
+    <label for="c${c.id}r${ri}">${ri+1}. ${r}</label>
+    <textarea id="c${c.id}r${ri}" placeholder="Ваш ответ" oninput="saveReflect(${c.id},${ri},this.value)"></textarea>`).join('');
+  el.innerHTML=`
+    <div class="section-header"><span class="num">0${c.id}</span><h2>${c.title}</h2></div>
+    <div class="case-tags">${c.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
+    <p>${c.lead}</p>
+    <div class="situation"><div class="situation-head">Ситуация</div><div class="situation-body">${sit}</div></div>
+    ${steps}
+    <div class="reflect" id="c${c.id}reflect">
+      <div class="reflect-head">Ваши ответы для разбора</div>
+      <div class="reflect-body">
+        ${refl}
+        <button class="btn" onclick="reveal(${c.id})">Сравнить с эталоном</button><span class="saved" id="c${c.id}saved">Ответы сохранены в этом браузере</span>
+        <div class="reveal" id="c${c.id}reveal">
+          <div class="reveal-grid">
+            <div class="card etalon"><div class="card-head">Эталонный ход</div><div class="card-body"><ol>${c.etalon.map(x=>`<li>${x}</li>`).join('')}</ol></div></div>
+            <div class="card errors"><div class="card-head">Типичные ошибки</div><div class="card-body"><ul>${c.errors.map(x=>`<li>${x}</li>`).join('')}</ul></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="case-score" id="c${c.id}score"></div>`;
+}
+
+function choose(ci,si,oi,silent){
+  const k=`${ci}-${si}`;
+  if(state.answers[k]!==undefined && !silent) return;
+  const c=CASES.find(x=>x.id===ci), s=c.steps[si], o=s.opts[oi];
+  state.answers[k]=oi;
+  s.opts.forEach((x,xi)=>{
+    const b=document.getElementById(`c${ci}s${si}o${xi}`);
+    b.disabled=true;
+    if(xi===oi) b.classList.add(LABEL[x.s][0]);
+    else if(x.s===2) b.classList.add('good','dim');
+    else b.classList.add('dim');
+  });
+  const best=s.opts.find(x=>x.s===2);
+  const [cls,verdict]=LABEL[o.s];
+  const fb=document.getElementById(`c${ci}s${si}fb`);
+  fb.className='fb show '+cls;
+  fb.innerHTML=`<div class="verdict">${verdict}</div>${o.f}${o.p?`<br><span class="pending">${PENDING}</span>`:''}`+
+    (o.s<2?`<div class="best"><b>Лучшее решение:</b> ${best.t} ${best.f}${best.p?`<br><span class="pending">${PENDING}</span>`:''}</div>`:'');
+  if(si+1<c.steps.length){
+    const nx=document.getElementById(`c${ci}s${si+1}`); nx.classList.add('open');
+    if(!silent) setTimeout(()=>nx.scrollIntoView({behavior:'smooth',block:'start'}),250);
+  } else {
+    document.getElementById(`c${ci}reflect`).classList.add('open');
+    showCaseScore(c);
+  }
+  if(!silent) save();
+  updateProgress();
+}
+
+function caseScore(c){
+  let sc=0,n=0;
+  c.steps.forEach((s,si)=>{const a=state.answers[`${c.id}-${si}`]; if(a!==undefined){sc+=s.opts[a].s;n++;}});
+  return {sc,n,max:c.steps.length*2};
+}
+function showCaseScore(c){
+  const {sc,max}=caseScore(c);
+  const el=document.getElementById(`c${c.id}score`);
+  el.className='case-score show';
+  el.innerHTML=`<b>${sc} / ${max}</b> баллов за кейс. Ответьте на вопросы для разбора и сравните с эталоном.`;
+}
+function saveReflect(ci,ri,v){
+  state.reflect[`${ci}-${ri}`]=v; save();
+  const s=document.getElementById(`c${ci}saved`); if(s) s.style.display='inline';
+}
+function reveal(ci,silent){
+  state.revealed[ci]=true;
+  document.getElementById(`c${ci}reveal`).classList.add('open');
+  if(!silent){save();document.getElementById(`c${ci}reveal`).scrollIntoView({behavior:'smooth',block:'start'});}
+}
+
+function updateProgress(){
+  const done=Object.keys(state.answers).length;
+  const pct=Math.round(done/TOTAL_STEPS*100);
+  document.getElementById('progressFill').style.width=pct+'%';
+  document.getElementById('topbarFill').style.width=pct+'%';
+  document.getElementById('progressLabel').textContent=`${done} из ${TOTAL_STEPS} решений`;
+  let total=0,allDone=true;
+  const rows=CASES.map(c=>{
+    const {sc,n,max}=caseScore(c); total+=sc;
+    const fin=n===c.steps.length; if(!fin) allDone=false;
+    const nav=document.getElementById('nav'+c.id);
+    nav.textContent=n?`${sc}/${max}`:''; nav.parentElement.classList.toggle('done',fin);
+    return `<div class="score-row"><span>Кейс ${c.id}. ${c.title.replace('<br>',' ')}</span><span>${fin?`${sc} / ${max}`:`${n} из ${c.steps.length} решений`}</span></div>`;
+  }).join('');
+  document.getElementById('summaryRows').innerHTML=rows;
+  document.getElementById('scoreTotal').textContent=`${total} / ${MAX}`;
+  const note=document.getElementById('scoreNote');
+  if(!allDone) note.textContent='Пройдите все три кейса, чтобы увидеть результат.';
+  else if(total>=20) note.textContent='Отличный результат: вы уверенно применяете Проектную политику в спорных ситуациях. Обсудите свои письменные ответы с куратором.';
+  else if(total>=14) note.textContent='Хорошая основа. Вернитесь к решениям, отмеченным оранжевым и красным, и разберите их с куратором.';
+  else note.textContent='Стоит повторить правила регистрации и защиты проектов, а затем пройти практикум заново.';
+  updateSendState();
+}
+
+function saveLearner(){
+  state.learner={name:document.getElementById('lName').value.trim(),unit:document.getElementById('lUnit').value.trim()};
+  document.getElementById('lName').classList.remove('need');
+  save(); updateSendState();
+}
+function allDone(){return Object.keys(state.answers).length===TOTAL_STEPS;}
+function updateSendState(){
+  const btn=document.getElementById('sendBtn'), hint=document.getElementById('sendHint');
+  const ready=allDone()&&state.learner.name;
+  btn.disabled=!ready;
+  if(!allDone()) hint.textContent='Пройдите все три кейса и укажите ФИО в начале страницы, чтобы отправить результаты.';
+  else if(!state.learner.name) hint.textContent='Укажите ФИО в начале страницы, чтобы отправить результаты.';
+  else hint.textContent='Решения, баллы и письменные ответы будут отправлены команде курса вместе с вашим ФИО.';
+  if(state.sentAt){const s=document.getElementById('sendStatus');s.className='send-status ok';s.textContent=`Результаты отправлены ${state.sentAt}. Если вы дополнили письменные ответы, можно отправить ещё раз.`;}
+}
+function buildPayload(){
+  const d={'ФИО':state.learner.name,'Подразделение / регион':state.learner.unit};
+  let total=0;
+  CASES.forEach(c=>{
+    const {sc}=caseScore(c); total+=sc;
+    d[`Кейс ${c.id}: баллы (из 8)`]=sc;
+    c.steps.forEach((s,si)=>{const o=s.opts[state.answers[`${c.id}-${si}`]]; d[`Кейс ${c.id}: решение ${si+1}`]=`${o.s} б. · ${o.t}`;});
+    c.reflect.forEach((r,ri)=>{d[`Кейс ${c.id}: вопрос ${ri+1}`]=state.reflect[`${c.id}-${ri}`]||'';});
+  });
+  d['Баллы, всего (из 24)']=total;
+  return d;
+}
+function sendResults(){
+  const st=document.getElementById('sendStatus'), btn=document.getElementById('sendBtn');
+  if(!state.learner.name){document.getElementById('lName').classList.add('need');document.getElementById('intro').scrollIntoView({behavior:'smooth'});return;}
+  if(!SHEET_URL){st.className='send-status err';st.textContent='Отправка пока не настроена. Сообщите куратору курса.';return;}
+  btn.disabled=true; st.className='send-status'; st.textContent='Отправляем…';
+  const body=new URLSearchParams({payload:JSON.stringify(buildPayload())});
+  fetch(SHEET_URL,{method:'POST',mode:'no-cors',body})
+    .then(()=>{
+      const now=new Date();
+      state.sentAt=now.toLocaleDateString('ru-RU')+' в '+now.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'});
+      save(); updateSendState();
+    })
+    .catch(()=>{st.className='send-status err';st.textContent='Не удалось отправить. Проверьте подключение к интернету и попробуйте ещё раз.';btn.disabled=false;});
+}
+
+function resetAll(){
+  if(!confirmReset()) return;
+  state.answers={};state.reflect={};state.revealed={};state.sentAt='';save();
+  const st=document.getElementById('sendStatus');st.className='send-status';st.textContent='';
+  init();
+  document.getElementById('intro').scrollIntoView({behavior:'smooth'});
+}
+function confirmReset(){
+  const b=document.querySelector('.summary .btn.ghost');
+  if(b.dataset.armed){delete b.dataset.armed;b.textContent='Пройти заново';return true;}
+  b.dataset.armed='1';b.textContent='Нажмите ещё раз: ответы будут удалены';
+  setTimeout(()=>{if(b.dataset.armed){delete b.dataset.armed;b.textContent='Пройти заново';}},4000);
+  return false;
+}
+
+function init(){
+  CASES.forEach(c=>{
+    renderCase(c);
+    document.getElementById(`c${c.id}s0`).classList.add('open');
+    c.steps.forEach((s,si)=>{const a=state.answers[`${c.id}-${si}`]; if(a!==undefined) choose(c.id,si,a,true);});
+    c.reflect.forEach((r,ri)=>{const v=state.reflect[`${c.id}-${ri}`]; if(v) document.getElementById(`c${c.id}r${ri}`).value=v;});
+    if(state.revealed[c.id]) reveal(c.id,true);
+  });
+  document.getElementById('lName').value=state.learner.name||'';
+  document.getElementById('lUnit').value=state.learner.unit||'';
+  updateProgress();
+}
+
+const obs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){const id=e.target.id;document.querySelectorAll('.nav-item').forEach(n=>n.classList.toggle('active',n.dataset.sec===id));}});},{threshold:0.15});
+
+load();init();
+['intro','case1','case2','case3','summary'].forEach(id=>obs.observe(document.getElementById(id)));
+</script>
+</body>
+</html>
